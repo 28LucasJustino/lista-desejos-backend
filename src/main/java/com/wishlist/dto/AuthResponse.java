@@ -1,5 +1,6 @@
 package com.wishlist.dto;
 
+import com.wishlist.model.Role;
 import java.util.UUID;
 
 public class AuthResponse {
@@ -8,15 +9,17 @@ public class AuthResponse {
     private UUID userId;
     private String name;
     private String email;
+    private Role role;
 
     public AuthResponse() {
     }
 
-    public AuthResponse(String token, UUID userId, String name, String email) {
+    public AuthResponse(String token, UUID userId, String name, String email, Role role) {
         this.token = token;
         this.userId = userId;
         this.name = name;
         this.email = email;
+        this.role = role;
     }
 
     public String getToken() {
@@ -58,5 +61,12 @@ public class AuthResponse {
     public void setEmail(String email) {
         this.email = email;
     }
-}
 
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+}

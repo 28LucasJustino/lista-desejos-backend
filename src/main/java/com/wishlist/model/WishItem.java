@@ -40,6 +40,15 @@ public class WishItem {
     @Column(nullable = false, length = 20)
     private ItemStatus status = ItemStatus.PENDING;
 
+    @Column(length = 100)
+    private String store;
+
+    @Column(name = "shipping_info", length = 100)
+    private String shippingInfo;
+
+    @Column(length = 50)
+    private String category;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -138,6 +147,30 @@ public class WishItem {
         this.status = status;
     }
 
+    public String getStore() {
+        return store;
+    }
+
+    public void setStore(String store) {
+        this.store = store;
+    }
+
+    public String getShippingInfo() {
+        return shippingInfo;
+    }
+
+    public void setShippingInfo(String shippingInfo) {
+        this.shippingInfo = shippingInfo;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -154,4 +187,3 @@ public class WishItem {
         this.updatedAt = updatedAt;
     }
 }
-

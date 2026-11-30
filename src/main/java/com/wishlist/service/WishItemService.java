@@ -44,7 +44,8 @@ public class WishItemService {
                 String pattern = "%" + search.trim().toLowerCase() + "%";
                 Predicate titleLike = cb.like(cb.lower(root.get("title")), pattern);
                 Predicate descLike = cb.like(cb.lower(root.get("description")), pattern);
-                predicates.add(cb.or(titleLike, descLike));
+                Predicate storeLike = cb.like(cb.lower(root.get("store")), pattern);
+                predicates.add(cb.or(titleLike, descLike, storeLike));
             }
 
             if (priority != null) {
@@ -72,6 +73,9 @@ public class WishItemService {
         item.setEstimatedPrice(request.getEstimatedPrice());
         item.setPriority(request.getPriority() != null ? request.getPriority() : Priority.MEDIUM);
         item.setStatus(request.getStatus() != null ? request.getStatus() : ItemStatus.PENDING);
+        item.setStore(request.getStore());
+        item.setShippingInfo(request.getShippingInfo());
+        item.setCategory(request.getCategory());
 
         WishItem saved = wishItemRepository.save(item);
         return WishItemResponse.fromEntity(saved);
@@ -100,6 +104,9 @@ public class WishItemService {
         if (request.getStatus() != null) {
             item.setStatus(request.getStatus());
         }
+        item.setStore(request.getStore());
+        item.setShippingInfo(request.getShippingInfo());
+        item.setCategory(request.getCategory());
 
         WishItem updated = wishItemRepository.save(item);
         return WishItemResponse.fromEntity(updated);
@@ -112,4 +119,3 @@ public class WishItemService {
         wishItemRepository.delete(item);
     }
 }
-

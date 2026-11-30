@@ -29,6 +29,15 @@ public class WishItemRequest {
 
     private ItemStatus status = ItemStatus.PENDING;
 
+    @Size(max = 100, message = "A loja não pode ter mais de 100 caracteres")
+    private String store;
+
+    @Size(max = 100, message = "As informações de frete não podem ter mais de 100 caracteres")
+    private String shippingInfo;
+
+    @Size(max = 50, message = "A categoria não pode ter mais de 50 caracteres")
+    private String category;
+
     public WishItemRequest() {
     }
 
@@ -87,5 +96,28 @@ public class WishItemRequest {
     public void setStatus(ItemStatus status) {
         this.status = status;
     }
-}
 
+    public String getStore() {
+        return store;
+    }
+
+    public void setStore(String store) {
+        this.store = store;
+    }
+
+    public String getShippingInfo() {
+        return shippingInfo;
+    }
+
+    public void setShippingInfo(String shippingInfo) {
+        this.shippingInfo = shippingInfo;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+}

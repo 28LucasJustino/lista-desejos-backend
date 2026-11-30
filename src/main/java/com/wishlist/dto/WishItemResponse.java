@@ -19,6 +19,9 @@ public class WishItemResponse {
     private BigDecimal estimatedPrice;
     private Priority priority;
     private ItemStatus status;
+    private String store;
+    private String shippingInfo;
+    private String category;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -36,6 +39,9 @@ public class WishItemResponse {
         res.setEstimatedPrice(item.getEstimatedPrice());
         res.setPriority(item.getPriority());
         res.setStatus(item.getStatus());
+        res.setStore(item.getStore());
+        res.setShippingInfo(item.getShippingInfo());
+        res.setCategory(item.getCategory());
         res.setCreatedAt(item.getCreatedAt());
         res.setUpdatedAt(item.getUpdatedAt());
         return res;
@@ -113,6 +119,30 @@ public class WishItemResponse {
         this.status = status;
     }
 
+    public String getStore() {
+        return store;
+    }
+
+    public void setStore(String store) {
+        this.store = store;
+    }
+
+    public String getShippingInfo() {
+        return shippingInfo;
+    }
+
+    public void setShippingInfo(String shippingInfo) {
+        this.shippingInfo = shippingInfo;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -129,4 +159,3 @@ public class WishItemResponse {
         this.updatedAt = updatedAt;
     }
 }
-

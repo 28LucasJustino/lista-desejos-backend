@@ -5,6 +5,7 @@ import com.wishlist.dto.LoginRequest;
 import com.wishlist.dto.RegisterRequest;
 import com.wishlist.exception.EmailAlreadyExistsException;
 import com.wishlist.exception.ResourceNotFoundException;
+import com.wishlist.model.Role;
 import com.wishlist.model.User;
 import com.wishlist.repository.UserRepository;
 import com.wishlist.security.JwtService;
@@ -15,6 +16,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class AuthService {
@@ -46,7 +50,8 @@ public class AuthService {
         User user = new User(
                 request.getName().trim(),
                 normalizedEmail,
-                passwordEncoder.encode(request.getPassword())
+                passwordEncoder.encode(request.getPassword()),
+                Role.USER
         );
 
         User savedUser = userRepository.save(user);
@@ -54,12 +59,16 @@ public class AuthService {
         UserDetails userDetails = org.springframework.security.core.userdetails.User
                 .withUsername(savedUser.getEmail())
                 .password(savedUser.getPasswordHash())
-                .authorities("ROLE_USER")
+                .authorities("ROLE_" + savedUser.getRole().name())
                 .build();
 
-        String jwt = jwtService.generateToken(userDetails);
+        Map<String, Object> extraClaims = new HashMap<>();
+        extraClaims.put("role", savedUser.getRole().name());
+        extraClaims.put("name", savedUser.getName());
 
-        return new AuthResponse(jwt, savedUser.getId(), savedUser.getName(), savedUser.getEmail());
+        String jwt = jwtService.generateToken(extraClaims, userDetails);
+
+        return new AuthResponse(jwt, savedUser.getId(), savedUser.getName(), savedUser.getEmail(), savedUser.getRole());
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -78,12 +87,16 @@ public class AuthService {
         UserDetails userDetails = org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPasswordHash())
-                .authorities("ROLE_USER")
+                .authorities("ROLE_" + user.getRole().name())
                 .build();
 
-        String jwt = jwtService.generateToken(userDetails);
+        Map<String, Object> extraClaims = new HashMap<>();
+        extraClaims.put("role", user.getRole().name());
+        extraClaims.put("name", user.getName());
 
-        return new AuthResponse(jwt, user.getId(), user.getName(), user.getEmail());
+        String jwt = jwtService.generateToken(extraClaims, userDetails);
+
+        return new AuthResponse(jwt, user.getId(), user.getName(), user.getEmail(), user.getRole());
     }
 
     public User getAuthenticatedUser(Authentication authentication) {
@@ -95,4 +108,3 @@ public class AuthService {
                 .orElseThrow(() -> new ResourceNotFoundException("Utilizador com e-mail " + email + " não encontrado."));
     }
 }
-
